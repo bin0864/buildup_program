@@ -1,3 +1,6 @@
+import { useParams } from "react-router"
+
 export default function DiaryDetailPage(){
-  return <h1>타임라인</h1>
+    const {date}=useParams<{date:string}>()
+    return <h1>{date}의 기록</h1>
 }

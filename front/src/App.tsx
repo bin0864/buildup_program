@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import './App.css'
+
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import SignupPage from './pages/SignupPage'
@@ -17,9 +18,16 @@ function App() {
       <Route path='/' element={<LandingPage />} />
       <Route path='/login' element={<LoginPage />} />
       <Route path='/signup' element={<SignupPage />} />
-      <Route element={<AppLayout/>}>
-        <Route path='/diary' element={<CalendarPage />}/>
+
+      <Route path='/diary' element={<AppLayout />}>
+        <Route index element={<CalendarPage />} />
+        <Route path='timeline' element={<TimelinePage />} />
+        <Route path='new' element={<DiaryWritePage />} />
+        <Route path='profile' element={<ProfilePage />} />
+        <Route path=':id' element={<DiaryDetailPage />} />
       </Route>
+
+      <Route path='*' element={<NotFoundPage />} />
     </Routes>
   )
 }

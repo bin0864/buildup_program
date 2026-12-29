@@ -1,3 +1,10 @@
+import { useParams } from "react-router"
+
 export default function DiaryWritePage(){
-  return <h1>타임라인</h1>
+      const {date}=useParams<{date:string}>()
+      const idEdit = date !==undefined
+  return (
+    <h1>
+      {idEdit? `${date}기록 수정 ` : `기록 쓰기`}
+    </h1>)
 }
